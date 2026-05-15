@@ -1,0 +1,38 @@
+{
+  "name": "pupilfirst-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP Server for Pupilfirst LMS",
+  "type": "module",
+  "main": "build/index.js",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "start": "node build/index.js",
+    "dev": "tsc && node build/index.js",
+    "bridge": "tsc && node build/chatgpt_bridge.js",
+    "sse": "tsc && SSE_MODE=true node build/sse_server.js"
+  },
+  "keywords": [
+    "mcp",
+    "pupilfirst",
+    "lms",
+    "education"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "axios": "^1.7.9",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.10.5",
+    "@types/pg": "^8.11.10",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.2"
+  }
+}

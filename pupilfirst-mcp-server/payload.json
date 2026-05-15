@@ -1,0 +1,448 @@
+{
+  "title": "Build a Modern To-Do List App",
+  "description": "Learn how to build a fully functional, modern to-do list web application from scratch using HTML, CSS, and JavaScript. Master UI design, DOM manipulation, and local storage.",
+  "about": "# Build a Modern To-Do List App\n\nThis comprehensive course takes you on a journey from a blank editor to a fully deployed modern To-Do list web application. You will learn fundamental and advanced web development techniques, including semantic HTML structure, CSS Flexbox and Grid layouts, dynamic styling, JavaScript DOM manipulation, event handling, state management, and data persistence using LocalStorage.\n\nBy the end of this course, you will have a beautiful, portfolio-ready application and the skills needed to tackle more complex frontend projects.",
+  "thumbnail_prompt": "Professional thumbnail for a web development course building a modern to-do list application, glowing UI elements, dark mode",
+  "thumbnail_url": "/home/ayush/.gemini/antigravity/brain/7509441b-0bc1-48c9-a626-7a80ba35de02/todo_thumb_1778522597331.png",
+  "create_community": true,
+  "community_name": "To-Do App Community",
+  "cohort": {
+    "name": "Summer 2026 Batch",
+    "description": "The inaugural cohort for the To-Do List App course"
+  },
+  "enroll_admin_as_coach": true,
+  "evaluation_criteria": [
+    {
+      "name": "Functionality",
+      "max_grade": 4,
+      "grade_labels": [
+        {"grade": 1, "label": "Needs Work"},
+        {"grade": 2, "label": "Fair"},
+        {"grade": 3, "label": "Good"},
+        {"grade": 4, "label": "Excellent"}
+      ]
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "academic-cap",
+      "title": "Comprehensive Curriculum",
+      "description": "Learn HTML, CSS, and JS deeply"
+    },
+    {
+      "icon": "badge-check",
+      "title": "Portfolio Ready",
+      "description": "Build a polished application"
+    },
+    {
+      "icon": "light-bulb",
+      "title": "Modern Techniques",
+      "description": "Use CSS Variables and LocalStorage"
+    }
+  ],
+  "levels": [
+    {
+      "number": 1,
+      "name": "Fundamentals",
+      "modules": [
+        {
+          "name": "HTML Structure",
+          "lessons": [
+            {
+              "title": "Planning the App",
+              "content_blocks": [
+                {
+                  "block_type": "markdown",
+                  "content": "Welcome to the course! In this first lesson, we will focus on planning our application and understanding the semantic HTML elements needed to structure a modern To-Do list. A strong foundation is crucial for accessibility and ease of styling later on. HTML forms the backbone of any web page, providing semantic meaning and structure to the content. It allows browsers to interpret and display information correctly, ensuring accessibility and search engine optimization. Cascading Style Sheets, or CSS, takes this structural foundation and applies visual aesthetics. Through CSS, developers can create responsive layouts using Flexbox and Grid, define typography, apply color schemes, and implement smooth animations that enhance the user experience. JavaScript, the programming language of the web, introduces interactivity and dynamic behavior. It enables developers to manipulate the Document Object Model (DOM) in real-time, respond to user inputs, communicate with external application programming interfaces (APIs), and manage application state effectively. The integration of these three pillars is what makes modern web applications functional and engaging. Furthermore, version control systems like Git are indispensable tools for collaborative development, allowing teams to track changes, manage branches, and resolve conflicts seamlessly. Deployment platforms streamline the process of taking an application from a local development environment to a live server accessible to users worldwide. By mastering these technologies and adhering to best practices, you empower yourself to build robust, scalable, and user-centric web applications. Accessibility should be a priority throughout the development process. This involves using semantic tags, providing alternative text for images, ensuring adequate color contrast, and making the application navigable via keyboard. Performance optimization is equally important, requiring developers to write efficient code, minimize network requests, and leverage browser caching. As you progress, you will see how these components come together to form a cohesive, polished application that stands out."
+                },
+                {
+                  "block_type": "image",
+                  "caption": "App Wireframe",
+                  "filename": "wireframe.png",
+                  "url": "/home/ayush/.gemini/antigravity/brain/7509441b-0bc1-48c9-a626-7a80ba35de02/wireframe_1778522612454.png"
+                }
+              ],
+              "assignment": {
+                "role": "student",
+                "quiz": {
+                  "title": "HTML Basics Quiz",
+                  "questions": [
+                    {
+                      "question": "Which technology is primarily responsible for the structure of a web application?",
+                      "correct_answer_index": 0,
+                      "answer_options": [
+                        {"value": "HTML", "hint": "It provides the semantic skeleton."},
+                        {"value": "CSS", "hint": "This is for styling."},
+                        {"value": "JavaScript", "hint": "This adds interactivity."}
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "title": "Semantic Forms",
+              "content_blocks": [
+                {
+                  "block_type": "markdown",
+                  "content": "Now that we have planned the layout, we will dive into building the semantic forms. Forms are the primary way users interact with a To-Do list, allowing them to input new tasks effectively. HTML forms the backbone of any web page, providing semantic meaning and structure to the content. It allows browsers to interpret and display information correctly, ensuring accessibility and search engine optimization. Cascading Style Sheets, or CSS, takes this structural foundation and applies visual aesthetics. Through CSS, developers can create responsive layouts using Flexbox and Grid, define typography, apply color schemes, and implement smooth animations that enhance the user experience. JavaScript, the programming language of the web, introduces interactivity and dynamic behavior. It enables developers to manipulate the Document Object Model (DOM) in real-time, respond to user inputs, communicate with external application programming interfaces (APIs), and manage application state effectively. The integration of these three pillars is what makes modern web applications functional and engaging. Furthermore, version control systems like Git are indispensable tools for collaborative development, allowing teams to track changes, manage branches, and resolve conflicts seamlessly. Deployment platforms streamline the process of taking an application from a local development environment to a live server accessible to users worldwide. By mastering these technologies and adhering to best practices, you empower yourself to build robust, scalable, and user-centric web applications. Accessibility should be a priority throughout the development process. This involves using semantic tags, providing alternative text for images, ensuring adequate color contrast, and making the application navigable via keyboard. Performance optimization is equally important, requiring developers to write efficient code, minimize network requests, and leverage browser caching. As you progress, you will see how these components come together to form a cohesive, polished application that stands out."
+                },
+                {
+                  "block_type": "image",
+                  "caption": "Semantic structure layout",
+                  "filename": "layout.png",
+                  "url": "/home/ayush/.gemini/antigravity/brain/7509441b-0bc1-48c9-a626-7a80ba35de02/layout_1778522628647.png"
+                }
+              ],
+              "assignment": {
+                "role": "student",
+                "milestone": true,
+                "milestone_number": 1,
+                "evaluation_criteria_names": ["Functionality"],
+                "checklist": [
+                  {
+                    "title": "Submit your HTML structure repository link",
+                    "kind": "link",
+                    "optional": false
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CSS Styling",
+          "lessons": [
+            {
+              "title": "Modern Layouts",
+              "content_blocks": [
+                {
+                  "block_type": "markdown",
+                  "content": "With the HTML in place, it is time to style our application. We will use modern CSS layout techniques like Flexbox and Grid to position our elements gracefully. HTML forms the backbone of any web page, providing semantic meaning and structure to the content. It allows browsers to interpret and display information correctly, ensuring accessibility and search engine optimization. Cascading Style Sheets, or CSS, takes this structural foundation and applies visual aesthetics. Through CSS, developers can create responsive layouts using Flexbox and Grid, define typography, apply color schemes, and implement smooth animations that enhance the user experience. JavaScript, the programming language of the web, introduces interactivity and dynamic behavior. It enables developers to manipulate the Document Object Model (DOM) in real-time, respond to user inputs, communicate with external application programming interfaces (APIs), and manage application state effectively. The integration of these three pillars is what makes modern web applications functional and engaging. Furthermore, version control systems like Git are indispensable tools for collaborative development, allowing teams to track changes, manage branches, and resolve conflicts seamlessly. Deployment platforms streamline the process of taking an application from a local development environment to a live server accessible to users worldwide. By mastering these technologies and adhering to best practices, you empower yourself to build robust, scalable, and user-centric web applications. Accessibility should be a priority throughout the development process. This involves using semantic tags, providing alternative text for images, ensuring adequate color contrast, and making the application navigable via keyboard. Performance optimization is equally important, requiring developers to write efficient code, minimize network requests, and leverage browser caching. As you progress, you will see how these components come together to form a cohesive, polished application that stands out."
+                },
+                {
+                  "block_type": "image",
+                  "caption": "CSS Layouts",
+                  "filename": "layout.png",
+                  "url": "/home/ayush/.gemini/antigravity/brain/7509441b-0bc1-48c9-a626-7a80ba35de02/layout_1778522628647.png"
+                }
+              ],
+              "assignment": {
+                "role": "student",
+                "quiz": {
+                  "title": "CSS Layouts Quiz",
+                  "questions": [
+                    {
+                      "question": "What are the modern CSS layout systems?",
+                      "correct_answer_index": 0,
+                      "answer_options": [
+                        {"value": "Flexbox and Grid"},
+                        {"value": "Floats and Tables"}
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "title": "Theming and Polish",
+              "content_blocks": [
+                {
+                  "block_type": "markdown",
+                  "content": "A beautifully themed application engages users. We will implement CSS variables to create a consistent color palette and perhaps even a dark mode for our To-Do list. HTML forms the backbone of any web page, providing semantic meaning and structure to the content. It allows browsers to interpret and display information correctly, ensuring accessibility and search engine optimization. Cascading Style Sheets, or CSS, takes this structural foundation and applies visual aesthetics. Through CSS, developers can create responsive layouts using Flexbox and Grid, define typography, apply color schemes, and implement smooth animations that enhance the user experience. JavaScript, the programming language of the web, introduces interactivity and dynamic behavior. It enables developers to manipulate the Document Object Model (DOM) in real-time, respond to user inputs, communicate with external application programming interfaces (APIs), and manage application state effectively. The integration of these three pillars is what makes modern web applications functional and engaging. Furthermore, version control systems like Git are indispensable tools for collaborative development, allowing teams to track changes, manage branches, and resolve conflicts seamlessly. Deployment platforms streamline the process of taking an application from a local development environment to a live server accessible to users worldwide. By mastering these technologies and adhering to best practices, you empower yourself to build robust, scalable, and user-centric web applications. Accessibility should be a priority throughout the development process. This involves using semantic tags, providing alternative text for images, ensuring adequate color contrast, and making the application navigable via keyboard. Performance optimization is equally important, requiring developers to write efficient code, minimize network requests, and leverage browser caching. As you progress, you will see how these components come together to form a cohesive, polished application that stands out."
+                },
+                {
+                  "block_type": "image",
+                  "caption": "Color Palette",
+                  "filename": "palette.png",
+                  "url": "/home/ayush/.gemini/antigravity/brain/7509441b-0bc1-48c9-a626-7a80ba35de02/palette_1778522644669.png"
+                }
+              ],
+              "assignment": {
+                "role": "student",
+                "milestone": true,
+                "milestone_number": 2,
+                "evaluation_criteria_names": ["Functionality"],
+                "checklist": [
+                  {
+                    "title": "Submit the URL to your styled application",
+                    "kind": "link",
+                    "optional": false
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "name": "Core JavaScript Logic",
+      "modules": [
+        {
+          "name": "DOM Manipulation",
+          "lessons": [
+            {
+              "title": "Selecting Elements",
+              "content_blocks": [
+                {
+                  "block_type": "markdown",
+                  "content": "JavaScript allows us to manipulate the DOM dynamically. In this lesson, we will focus on selecting elements and preparing them for interactivity. HTML forms the backbone of any web page, providing semantic meaning and structure to the content. It allows browsers to interpret and display information correctly, ensuring accessibility and search engine optimization. Cascading Style Sheets, or CSS, takes this structural foundation and applies visual aesthetics. Through CSS, developers can create responsive layouts using Flexbox and Grid, define typography, apply color schemes, and implement smooth animations that enhance the user experience. JavaScript, the programming language of the web, introduces interactivity and dynamic behavior. It enables developers to manipulate the Document Object Model (DOM) in real-time, respond to user inputs, communicate with external application programming interfaces (APIs), and manage application state effectively. The integration of these three pillars is what makes modern web applications functional and engaging. Furthermore, version control systems like Git are indispensable tools for collaborative development, allowing teams to track changes, manage branches, and resolve conflicts seamlessly. Deployment platforms streamline the process of taking an application from a local development environment to a live server accessible to users worldwide. By mastering these technologies and adhering to best practices, you empower yourself to build robust, scalable, and user-centric web applications. Accessibility should be a priority throughout the development process. This involves using semantic tags, providing alternative text for images, ensuring adequate color contrast, and making the application navigable via keyboard. Performance optimization is equally important, requiring developers to write efficient code, minimize network requests, and leverage browser caching. As you progress, you will see how these components come together to form a cohesive, polished application that stands out."
+                },
+                {
+                  "block_type": "image",
+                  "caption": "DOM interactions",
+                  "filename": "todo_thumb.png",
+                  "url": "/home/ayush/.gemini/antigravity/brain/7509441b-0bc1-48c9-a626-7a80ba35de02/todo_thumb_1778522597331.png"
+                }
+              ],
+              "assignment": {
+                "role": "student",
+                "quiz": {
+                  "title": "DOM Selection Quiz",
+                  "questions": [
+                    {
+                      "question": "Which method is used to select an element from the DOM?",
+                      "correct_answer_index": 0,
+                      "answer_options": [
+                        {"value": "document.querySelector"},
+                        {"value": "document.style"}
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "title": "Event Handling",
+              "content_blocks": [
+                {
+                  "block_type": "markdown",
+                  "content": "Event handling is crucial for any interactive application. We will learn how to capture form submissions and button clicks to add and remove tasks. HTML forms the backbone of any web page, providing semantic meaning and structure to the content. It allows browsers to interpret and display information correctly, ensuring accessibility and search engine optimization. Cascading Style Sheets, or CSS, takes this structural foundation and applies visual aesthetics. Through CSS, developers can create responsive layouts using Flexbox and Grid, define typography, apply color schemes, and implement smooth animations that enhance the user experience. JavaScript, the programming language of the web, introduces interactivity and dynamic behavior. It enables developers to manipulate the Document Object Model (DOM) in real-time, respond to user inputs, communicate with external application programming interfaces (APIs), and manage application state effectively. The integration of these three pillars is what makes modern web applications functional and engaging. Furthermore, version control systems like Git are indispensable tools for collaborative development, allowing teams to track changes, manage branches, and resolve conflicts seamlessly. Deployment platforms streamline the process of taking an application from a local development environment to a live server accessible to users worldwide. By mastering these technologies and adhering to best practices, you empower yourself to build robust, scalable, and user-centric web applications. Accessibility should be a priority throughout the development process. This involves using semantic tags, providing alternative text for images, ensuring adequate color contrast, and making the application navigable via keyboard. Performance optimization is equally important, requiring developers to write efficient code, minimize network requests, and leverage browser caching. As you progress, you will see how these components come together to form a cohesive, polished application that stands out."
+                },
+                {
+                  "block_type": "image",
+                  "caption": "Wireframe UI",
+                  "filename": "wireframe.png",
+                  "url": "/home/ayush/.gemini/antigravity/brain/7509441b-0bc1-48c9-a626-7a80ba35de02/wireframe_1778522612454.png"
+                }
+              ],
+              "assignment": {
+                "role": "student",
+                "milestone": true,
+                "milestone_number": 3,
+                "evaluation_criteria_names": ["Functionality"],
+                "checklist": [
+                  {
+                    "title": "Submit your event handling code",
+                    "kind": "link",
+                    "optional": false
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "State Management",
+          "lessons": [
+            {
+              "title": "Data Structures",
+              "content_blocks": [
+                {
+                  "block_type": "markdown",
+                  "content": "Managing data effectively is key to a robust application. We will design an Array of Objects to hold our tasks and their completion status. HTML forms the backbone of any web page, providing semantic meaning and structure to the content. It allows browsers to interpret and display information correctly, ensuring accessibility and search engine optimization. Cascading Style Sheets, or CSS, takes this structural foundation and applies visual aesthetics. Through CSS, developers can create responsive layouts using Flexbox and Grid, define typography, apply color schemes, and implement smooth animations that enhance the user experience. JavaScript, the programming language of the web, introduces interactivity and dynamic behavior. It enables developers to manipulate the Document Object Model (DOM) in real-time, respond to user inputs, communicate with external application programming interfaces (APIs), and manage application state effectively. The integration of these three pillars is what makes modern web applications functional and engaging. Furthermore, version control systems like Git are indispensable tools for collaborative development, allowing teams to track changes, manage branches, and resolve conflicts seamlessly. Deployment platforms streamline the process of taking an application from a local development environment to a live server accessible to users worldwide. By mastering these technologies and adhering to best practices, you empower yourself to build robust, scalable, and user-centric web applications. Accessibility should be a priority throughout the development process. This involves using semantic tags, providing alternative text for images, ensuring adequate color contrast, and making the application navigable via keyboard. Performance optimization is equally important, requiring developers to write efficient code, minimize network requests, and leverage browser caching. As you progress, you will see how these components come together to form a cohesive, polished application that stands out."
+                },
+                {
+                  "block_type": "image",
+                  "caption": "Data Structure concept",
+                  "filename": "layout.png",
+                  "url": "/home/ayush/.gemini/antigravity/brain/7509441b-0bc1-48c9-a626-7a80ba35de02/layout_1778522628647.png"
+                }
+              ],
+              "assignment": {
+                "role": "student",
+                "quiz": {
+                  "title": "Data Structures Quiz",
+                  "questions": [
+                    {
+                      "question": "What is the best data structure to store a list of tasks?",
+                      "correct_answer_index": 0,
+                      "answer_options": [
+                        {"value": "An Array of Objects"},
+                        {"value": "A single String"}
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "title": "Updating State",
+              "content_blocks": [
+                {
+                  "block_type": "markdown",
+                  "content": "Whenever a user interacts with the app, the state needs to update, and the UI should reflect these changes immediately without reloading the page. HTML forms the backbone of any web page, providing semantic meaning and structure to the content. It allows browsers to interpret and display information correctly, ensuring accessibility and search engine optimization. Cascading Style Sheets, or CSS, takes this structural foundation and applies visual aesthetics. Through CSS, developers can create responsive layouts using Flexbox and Grid, define typography, apply color schemes, and implement smooth animations that enhance the user experience. JavaScript, the programming language of the web, introduces interactivity and dynamic behavior. It enables developers to manipulate the Document Object Model (DOM) in real-time, respond to user inputs, communicate with external application programming interfaces (APIs), and manage application state effectively. The integration of these three pillars is what makes modern web applications functional and engaging. Furthermore, version control systems like Git are indispensable tools for collaborative development, allowing teams to track changes, manage branches, and resolve conflicts seamlessly. Deployment platforms streamline the process of taking an application from a local development environment to a live server accessible to users worldwide. By mastering these technologies and adhering to best practices, you empower yourself to build robust, scalable, and user-centric web applications. Accessibility should be a priority throughout the development process. This involves using semantic tags, providing alternative text for images, ensuring adequate color contrast, and making the application navigable via keyboard. Performance optimization is equally important, requiring developers to write efficient code, minimize network requests, and leverage browser caching. As you progress, you will see how these components come together to form a cohesive, polished application that stands out."
+                },
+                {
+                  "block_type": "image",
+                  "caption": "State updating UI",
+                  "filename": "palette.png",
+                  "url": "/home/ayush/.gemini/antigravity/brain/7509441b-0bc1-48c9-a626-7a80ba35de02/palette_1778522644669.png"
+                }
+              ],
+              "assignment": {
+                "role": "student",
+                "milestone": true,
+                "milestone_number": 4,
+                "evaluation_criteria_names": ["Functionality"],
+                "checklist": [
+                  {
+                    "title": "Submit your state management logic",
+                    "kind": "link",
+                    "optional": false
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "name": "Advanced Features",
+      "modules": [
+        {
+          "name": "LocalStorage",
+          "lessons": [
+            {
+              "title": "Browser Storage APIs",
+              "content_blocks": [
+                {
+                  "block_type": "markdown",
+                  "content": "LocalStorage allows us to save data in the user's browser. We will learn how to serialize and deserialize data using JSON methods. HTML forms the backbone of any web page, providing semantic meaning and structure to the content. It allows browsers to interpret and display information correctly, ensuring accessibility and search engine optimization. Cascading Style Sheets, or CSS, takes this structural foundation and applies visual aesthetics. Through CSS, developers can create responsive layouts using Flexbox and Grid, define typography, apply color schemes, and implement smooth animations that enhance the user experience. JavaScript, the programming language of the web, introduces interactivity and dynamic behavior. It enables developers to manipulate the Document Object Model (DOM) in real-time, respond to user inputs, communicate with external application programming interfaces (APIs), and manage application state effectively. The integration of these three pillars is what makes modern web applications functional and engaging. Furthermore, version control systems like Git are indispensable tools for collaborative development, allowing teams to track changes, manage branches, and resolve conflicts seamlessly. Deployment platforms streamline the process of taking an application from a local development environment to a live server accessible to users worldwide. By mastering these technologies and adhering to best practices, you empower yourself to build robust, scalable, and user-centric web applications. Accessibility should be a priority throughout the development process. This involves using semantic tags, providing alternative text for images, ensuring adequate color contrast, and making the application navigable via keyboard. Performance optimization is equally important, requiring developers to write efficient code, minimize network requests, and leverage browser caching. As you progress, you will see how these components come together to form a cohesive, polished application that stands out."
+                },
+                {
+                  "block_type": "image",
+                  "caption": "Browser APIs",
+                  "filename": "todo_thumb.png",
+                  "url": "/home/ayush/.gemini/antigravity/brain/7509441b-0bc1-48c9-a626-7a80ba35de02/todo_thumb_1778522597331.png"
+                }
+              ],
+              "assignment": {
+                "role": "student",
+                "quiz": {
+                  "title": "LocalStorage Quiz",
+                  "questions": [
+                    {
+                      "question": "What data type does LocalStorage store?",
+                      "correct_answer_index": 0,
+                      "answer_options": [
+                        {"value": "String"},
+                        {"value": "Object"}
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "title": "Data Persistence",
+              "content_blocks": [
+                {
+                  "block_type": "markdown",
+                  "content": "Data persistence ensures that when a user closes the browser, their tasks remain. We will hook our state management to LocalStorage seamlessly. HTML forms the backbone of any web page, providing semantic meaning and structure to the content. It allows browsers to interpret and display information correctly, ensuring accessibility and search engine optimization. Cascading Style Sheets, or CSS, takes this structural foundation and applies visual aesthetics. Through CSS, developers can create responsive layouts using Flexbox and Grid, define typography, apply color schemes, and implement smooth animations that enhance the user experience. JavaScript, the programming language of the web, introduces interactivity and dynamic behavior. It enables developers to manipulate the Document Object Model (DOM) in real-time, respond to user inputs, communicate with external application programming interfaces (APIs), and manage application state effectively. The integration of these three pillars is what makes modern web applications functional and engaging. Furthermore, version control systems like Git are indispensable tools for collaborative development, allowing teams to track changes, manage branches, and resolve conflicts seamlessly. Deployment platforms streamline the process of taking an application from a local development environment to a live server accessible to users worldwide. By mastering these technologies and adhering to best practices, you empower yourself to build robust, scalable, and user-centric web applications. Accessibility should be a priority throughout the development process. This involves using semantic tags, providing alternative text for images, ensuring adequate color contrast, and making the application navigable via keyboard. Performance optimization is equally important, requiring developers to write efficient code, minimize network requests, and leverage browser caching. As you progress, you will see how these components come together to form a cohesive, polished application that stands out."
+                },
+                {
+                  "block_type": "image",
+                  "caption": "Data flow",
+                  "filename": "wireframe.png",
+                  "url": "/home/ayush/.gemini/antigravity/brain/7509441b-0bc1-48c9-a626-7a80ba35de02/wireframe_1778522612454.png"
+                }
+              ],
+              "assignment": {
+                "role": "student",
+                "milestone": true,
+                "milestone_number": 5,
+                "evaluation_criteria_names": ["Functionality"],
+                "checklist": [
+                  {
+                    "title": "Submit the final code with persistence",
+                    "kind": "link",
+                    "optional": false
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Deployment",
+          "lessons": [
+            {
+              "title": "Performance Optimization",
+              "content_blocks": [
+                {
+                  "block_type": "markdown",
+                  "content": "Before launching our app, we must optimize it. This includes reviewing performance bottlenecks and ensuring the accessibility standards are fully met. HTML forms the backbone of any web page, providing semantic meaning and structure to the content. It allows browsers to interpret and display information correctly, ensuring accessibility and search engine optimization. Cascading Style Sheets, or CSS, takes this structural foundation and applies visual aesthetics. Through CSS, developers can create responsive layouts using Flexbox and Grid, define typography, apply color schemes, and implement smooth animations that enhance the user experience. JavaScript, the programming language of the web, introduces interactivity and dynamic behavior. It enables developers to manipulate the Document Object Model (DOM) in real-time, respond to user inputs, communicate with external application programming interfaces (APIs), and manage application state effectively. The integration of these three pillars is what makes modern web applications functional and engaging. Furthermore, version control systems like Git are indispensable tools for collaborative development, allowing teams to track changes, manage branches, and resolve conflicts seamlessly. Deployment platforms streamline the process of taking an application from a local development environment to a live server accessible to users worldwide. By mastering these technologies and adhering to best practices, you empower yourself to build robust, scalable, and user-centric web applications. Accessibility should be a priority throughout the development process. This involves using semantic tags, providing alternative text for images, ensuring adequate color contrast, and making the application navigable via keyboard. Performance optimization is equally important, requiring developers to write efficient code, minimize network requests, and leverage browser caching. As you progress, you will see how these components come together to form a cohesive, polished application that stands out."
+                },
+                {
+                  "block_type": "image",
+                  "caption": "Optimization graph",
+                  "filename": "layout.png",
+                  "url": "/home/ayush/.gemini/antigravity/brain/7509441b-0bc1-48c9-a626-7a80ba35de02/layout_1778522628647.png"
+                }
+              ],
+              "assignment": {
+                "role": "student",
+                "quiz": {
+                  "title": "Performance Quiz",
+                  "questions": [
+                    {
+                      "question": "Which helps improve application load performance?",
+                      "correct_answer_index": 0,
+                      "answer_options": [
+                        {"value": "Minifying files"},
+                        {"value": "Adding more dependencies"}
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "title": "Launching to Production",
+              "content_blocks": [
+                {
+                  "block_type": "markdown",
+                  "content": "Congratulations! In this final lesson, we will deploy our fully functional To-Do list application to the internet using services like Vercel or Netlify. HTML forms the backbone of any web page, providing semantic meaning and structure to the content. It allows browsers to interpret and display information correctly, ensuring accessibility and search engine optimization. Cascading Style Sheets, or CSS, takes this structural foundation and applies visual aesthetics. Through CSS, developers can create responsive layouts using Flexbox and Grid, define typography, apply color schemes, and implement smooth animations that enhance the user experience. JavaScript, the programming language of the web, introduces interactivity and dynamic behavior. It enables developers to manipulate the Document Object Model (DOM) in real-time, respond to user inputs, communicate with external application programming interfaces (APIs), and manage application state effectively. The integration of these three pillars is what makes modern web applications functional and engaging. Furthermore, version control systems like Git are indispensable tools for collaborative development, allowing teams to track changes, manage branches, and resolve conflicts seamlessly. Deployment platforms streamline the process of taking an application from a local development environment to a live server accessible to users worldwide. By mastering these technologies and adhering to best practices, you empower yourself to build robust, scalable, and user-centric web applications. Accessibility should be a priority throughout the development process. This involves using semantic tags, providing alternative text for images, ensuring adequate color contrast, and making the application navigable via keyboard. Performance optimization is equally important, requiring developers to write efficient code, minimize network requests, and leverage browser caching. As you progress, you will see how these components come together to form a cohesive, polished application that stands out."
+                },
+                {
+                  "block_type": "image",
+                  "caption": "Deployment concept",
+                  "filename": "palette.png",
+                  "url": "/home/ayush/.gemini/antigravity/brain/7509441b-0bc1-48c9-a626-7a80ba35de02/palette_1778522644669.png"
+                }
+              ],
+              "assignment": {
+                "role": "student",
+                "milestone": true,
+                "milestone_number": 6,
+                "evaluation_criteria_names": ["Functionality"],
+                "checklist": [
+                  {
+                    "title": "Submit your final live Vercel/Netlify URL",
+                    "kind": "link",
+                    "optional": false
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
