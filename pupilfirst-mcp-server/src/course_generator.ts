@@ -381,14 +381,18 @@ begin
             # if module_word_count < 50
             #   validation_errors << "#{mod_path}: must contain at least 50 words of markdown content (found #{module_word_count})"
             # end
-            if !module_has_assignment
-              validation_errors << "#{mod_path}: must contain at least one assignment"
-            end
-            if !module_has_quiz
-              validation_errors << "#{mod_path}: must contain at least one quiz"
-            end
-            if !module_has_milestone
-              validation_errors << "#{mod_path}: must contain at least one milestone"
+            # Module 1 (index 0) is content-only: no assignment/quiz required
+            # Module 2 (index 1) is assessment: must have quiz + graded assignment
+            if mod_idx == 1
+              if !module_has_assignment
+                validation_errors << "#{mod_path} (Assessment module): must contain at least one graded assignment"
+              end
+              if !module_has_quiz
+                validation_errors << "#{mod_path} (Assessment module): must contain at least one quiz"
+              end
+              if !module_has_milestone
+                validation_errors << "#{mod_path} (Assessment module): must contain at least one milestone"
+              end
             end
           end
         end
@@ -707,7 +711,9 @@ begin
             all_assignments_by_title[lesson_data['title']] = assignment
 
             # Link evaluation criteria to assignment
-            if a_data['evaluation_criteria_names']
+            # IMPORTANT: Quiz and evaluation_criteria are mutually exclusive in Pupilfirst.
+            # If a quiz exists, do NOT attach evaluation criteria (otherwise quiz won't render).
+            if !a_data['quiz'] && a_data['evaluation_criteria_names']
               a_data['evaluation_criteria_names'].each do |ec_name|
                 ec = eval_criteria_map[ec_name]
                 if ec
@@ -860,7 +866,7 @@ function execGeneratorScript(rubyScript: string, courseTitle: string): Promise<{
 
     // Execute the script using docker compose
     const child = spawn('docker', ['compose', 'exec', '-T', 'web', 'bundle', 'exec', 'rails', 'runner', '-'], {
-      cwd: '/home/ayush/Projects/pupil-first/pupilfirst'
+      cwd: '/home/ayush/Projects/pupil-first/pupilfirst-master/pupilfirst'
     });
 
     // Timeout safety net — kill hung processes

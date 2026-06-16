@@ -133,7 +133,10 @@ def create_content_block_with_attachment(cb_data, cb_index, target_version)
                  when 'embed'
                    { 'url' => cb_data['content'] || '', 'embed_code' => '', 'request_source' => 'User' }
                  when 'image'
-                   { 'caption' => cb_data['caption'] || '', 'width' => cb_data['width'] || 'Auto' }
+                   raw_width = cb_data['width'].to_s
+                   valid_widths = %w[Auto Full FourFifths ThreeFifths TwoFifths]
+                   safe_width = valid_widths.include?(raw_width) ? raw_width : 'Auto'
+                   { 'caption' => cb_data['caption'] || '', 'width' => safe_width }
                  when 'audio'
                    { 'title' => cb_data['title'] || '' }
                  when 'file'
@@ -208,6 +211,31 @@ begin
           target_version: tv
         )
       end
+    elsif params['append_body']
+      tv = target.current_target_version
+      if tv
+        last_block = tv.content_blocks.where(block_type: 'markdown').order(:sort_index).last
+        if last_block
+          new_markdown = last_block.content['markdown'] + "\n\n" + params['append_body']
+          last_block.update!(content: { 'markdown' => new_markdown })
+        else
+          next_sort = (tv.content_blocks.maximum(:sort_index) || -1) + 1
+          ContentBlock.create!(
+            block_type: 'markdown',
+            content: { 'markdown' => params['append_body'] },
+            sort_index: next_sort,
+            target_version: tv
+          )
+        end
+      else
+        tv = TargetVersion.create!(target: target)
+        ContentBlock.create!(
+          block_type: 'markdown',
+          content: { 'markdown' => params['append_body'] },
+          sort_index: 0,
+          target_version: tv
+        )
+      end
     end
 
     # Update or create assignment
@@ -231,7 +259,14 @@ begin
           )
 
           # Update evaluation criteria links
-          if a_data['evaluation_criteria_names']
+          # IMPORTANT: Quiz and evaluation_criteria are mutually exclusive in Pupilfirst.
+          # If a quiz exists, skip evaluation criteria (otherwise quiz won't render).
+          if a_data['quiz'] || assignment.quiz.present?
+            ActiveRecord::Base.connection.execute(
+              "DELETE FROM assignments_evaluation_criteria WHERE assignment_id = #{assignment.id}"
+            )
+            assignment.update!(checklist: []) if assignment.checklist.present?
+          elsif a_data['evaluation_criteria_names']
             assignment.assignments_evaluation_criteria.destroy_all
             a_data['evaluation_criteria_names'].each do |ec_name|
               ec = course.evaluation_criteria.find_by(name: ec_name)
@@ -293,7 +328,9 @@ begin
             completion_instructions: a_data['completion_instructions'] || '',
             checklist: a_data['checklist'] || []
           )
-          if a_data['evaluation_criteria_names']
+          # IMPORTANT: Quiz and evaluation_criteria are mutually exclusive.
+          # Only attach evaluation criteria if there is NO quiz.
+          if !a_data['quiz'] && a_data['evaluation_criteria_names']
             a_data['evaluation_criteria_names'].each do |ec_name|
               ec = course.evaluation_criteria.find_by(name: ec_name)
               assignment.evaluation_criteria << ec if ec
@@ -519,6 +556,54 @@ begin
     course.update!(enable_leaderboard: params['enable_leaderboard']) if params.key?('enable_leaderboard')
     { success: true, action: 'update_course', course_id: course.id }
 
+  when 'update_course_thumbnail'
+    puts "DEBUG: Starting update_course_thumbnail for #{course.name}"
+    if params['base64_data']
+      puts "DEBUG: Decoding base64 data for thumbnail..."
+      require 'tempfile'
+      file_name = params['filename'] || 'thumbnail.png'
+      tempfile = Tempfile.new([File.basename(file_name, '.*'), File.extname(file_name).empty? ? '.png' : File.extname(file_name)])
+      tempfile.binmode
+      tempfile.write(Base64.decode64(params['base64_data']))
+      tempfile.rewind
+
+      course.thumbnail.purge if course.thumbnail.attached?
+      course.thumbnail.attach(
+        io: tempfile,
+        filename: file_name,
+        content_type: file_name.end_with?('.svg') ? 'image/svg+xml' : 'image/png'
+      )
+      puts "DEBUG: Successfully attached thumbnail to course."
+      { success: true, action: 'update_course_thumbnail', course_id: course.id }
+    else
+      puts "DEBUG: Failed to update thumbnail - missing base64_data"
+      { success: false, action: 'update_course_thumbnail', error: 'Missing base64_data' }
+    end
+
+  when 'update_course_cover'
+    puts "DEBUG: Starting update_course_cover for #{course.name}"
+    if params['base64_data']
+      puts "DEBUG: Decoding base64 data for cover..."
+      require 'tempfile'
+      file_name = params['filename'] || 'cover.png'
+      tempfile = Tempfile.new([File.basename(file_name, '.*'), File.extname(file_name).empty? ? '.png' : File.extname(file_name)])
+      tempfile.binmode
+      tempfile.write(Base64.decode64(params['base64_data']))
+      tempfile.rewind
+
+      course.cover.purge if course.cover.attached?
+      course.cover.attach(
+        io: tempfile,
+        filename: file_name,
+        content_type: file_name.end_with?('.svg') ? 'image/svg+xml' : 'image/png'
+      )
+      puts "DEBUG: Successfully attached cover to course."
+      { success: true, action: 'update_course_cover', course_id: course.id }
+    else
+      puts "DEBUG: Failed to update cover - missing base64_data"
+      { success: false, action: 'update_course_cover', error: 'Missing base64_data' }
+    end
+
   when 'archive_course'
     course.update!(archived_at: Time.current)
     { success: true, action: 'archive_course', course_id: course.id }
@@ -704,10 +789,13 @@ begin
 
     cb = image_blocks[image_index]
 
-    # Update caption/width if provided
+    # Update caption/width if provided (validate width against Pupilfirst enum)
     content = cb.content || {}
     content['caption'] = params['caption'] if params['caption']
-    content['width'] = params['width'] if params['width']
+    if params['width']
+      valid_widths = %w[Auto Full FourFifths ThreeFifths TwoFifths]
+      content['width'] = valid_widths.include?(params['width'].to_s) ? params['width'].to_s : 'Auto'
+    end
     cb.update!(content: content)
 
     # Purge old file and attach new one
@@ -828,7 +916,7 @@ function execRubyScript(data: ManageCoursePayload): Promise<{ success: boolean; 
     };
 
     const child = spawn('docker', ['compose', 'exec', '-T', 'web', 'bundle', 'exec', 'rails', 'runner', '-'], {
-      cwd: '/home/ayush/Projects/pupil-first/pupilfirst'
+      cwd: '/home/ayush/Projects/pupil-first/pupilfirst-master/pupilfirst'
     });
 
     // Timeout safety net — kill hung processes
@@ -882,4 +970,99 @@ function execRubyScript(data: ManageCoursePayload): Promise<{ success: boolean; 
 
 export async function manageCourse(data: ManageCoursePayload): Promise<{ success: boolean; [key: string]: any }> {
   return enqueueManager(() => execRubyScript(data));
+}
+
+// ─────────────────────────────────────────────────────────────
+// Free Will / Dynamic Script Execution
+// ─────────────────────────────────────────────────────────────
+
+export async function executeRailsScript(payload: { course_name?: string; ruby_script: string }): Promise<{ success: boolean; [key: string]: any }> {
+  return enqueueManager(() => new Promise((resolve) => {
+    // We wrap their script in a transaction and a begin/rescue block.
+    // The script is expected to return a Hash as its last statement, which we print as JSON.
+    const wrappedScript = `
+require 'json'
+error_info = nil
+begin
+  result = ActiveRecord::Base.transaction do
+    begin
+${payload.ruby_script.split('\n').map(line => '      ' + line).join('\n')}
+    rescue => e
+      error_info = { success: false, error: e.class.name + ": " + e.message, backtrace: e.backtrace&.first(5) }
+      raise ActiveRecord::Rollback
+    end
+  end
+  
+  if error_info
+    puts JSON.generate(error_info)
+  elsif result.nil?
+    puts JSON.generate({ success: true, message: "Script executed successfully but returned no output" })
+  elsif result.is_a?(Hash)
+    puts JSON.generate(result)
+  else
+    puts JSON.generate({ success: true, output: result.inspect })
+  end
+rescue => e
+  puts JSON.generate({ success: false, error: e.class.name + ": " + e.message, backtrace: e.backtrace&.first(5) })
+end
+`;
+
+    let settled = false;
+    const settle = (result: { success: boolean; [key: string]: any }) => {
+      if (!settled) {
+        settled = true;
+        resolve(result);
+      }
+    };
+
+    const child = spawn('docker', ['compose', 'exec', '-T', 'web', 'bundle', 'exec', 'rails', 'runner', '-'], {
+      cwd: '/home/ayush/Projects/pupil-first/pupilfirst-master/pupilfirst'
+    });
+
+    const timer = setTimeout(() => {
+      child.kill('SIGKILL');
+      settle({ success: false, error: 'Script execution timed out after 2 minutes' });
+    }, MANAGER_TIMEOUT_MS);
+
+    let output = '';
+    let errorOutput = '';
+
+    child.stdout.on('data', (chunk: Buffer) => {
+      output += chunk.toString();
+    });
+
+    child.stderr.on('data', (chunk: Buffer) => {
+      errorOutput += chunk.toString();
+    });
+
+    child.on('close', (code: number | null) => {
+      clearTimeout(timer);
+      try {
+        const lines = output.trim().split('\n');
+        let jsonLine = '';
+        for (let i = lines.length - 1; i >= 0; i--) {
+          const trimmed = lines[i].trim();
+          if (trimmed.startsWith('{')) {
+            jsonLine = trimmed;
+            break;
+          }
+        }
+        const result = JSON.parse(jsonLine);
+        settle(result);
+      } catch (e) {
+        settle({
+          success: false,
+          error: "Failed to parse output. Code: " + code + ". Stdout: " + output.trim().slice(-500) + ". Stderr: " + errorOutput.trim().slice(-500)
+        });
+      }
+    });
+
+    child.on('error', (err: Error) => {
+      clearTimeout(timer);
+      settle({ success: false, error: "Spawn error: " + err.message });
+    });
+
+    child.stdin.write(wrappedScript);
+    child.stdin.end();
+  }));
 }

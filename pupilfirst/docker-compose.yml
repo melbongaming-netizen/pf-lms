@@ -8,6 +8,8 @@ services:
       - "3002:3000"
     environment:
       RAILS_ENV: development
+      VITE_RUBY_MODE: production
+      VITE_RUBY_PUBLIC_OUTPUT_DIR: vite-dev
       SECRET_KEY_BASE: 1fe25dabb16153b60531917dce0f70e385be7e4f2581e62f10d91a94999de04225b3363b95bbc2b5967902d60be5dc85ae7661f13d325dcdc44dce4b7756c55e
       RECAPTCHA_DISABLED: "true"
     depends_on:
@@ -15,6 +17,7 @@ services:
         condition: service_healthy
     volumes:
       - ./storage:/app/storage
+      - ./config/database.evaluation.yml:/app/config/database.yml
   db:
     image: postgres:12-bookworm
     environment:

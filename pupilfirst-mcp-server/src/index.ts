@@ -12,7 +12,7 @@ import pg from "pg";
 
 const { Pool } = pg;
 import { generateCourse, CourseData } from "./course_generator.js";
-import { manageCourse, ManageCoursePayload } from "./course_manager.js";
+import { manageCourse, ManageCoursePayload, executeRailsScript } from "./course_manager.js";
 
 // Environment configuration
 const PUPILFIRST_URL = process.env.PUPILFIRST_URL || "http://localhost:3000";
@@ -590,6 +590,7 @@ const TOOLS: Tool[] = [
           type: "string",
           enum: [
             "update_course", "archive_course", "unarchive_course",
+            "update_course_thumbnail", "update_course_cover",
             "update_lesson", "add_lesson", "delete_lesson",
             "add_module", "update_module", "delete_module",
             "add_level", "update_level", "delete_level",
@@ -604,11 +605,54 @@ const TOOLS: Tool[] = [
         params: {
           type: "object",
           description: "Action-specific parameters.",
+          properties: {
+            base64_data: { type: "string", description: "Base64 encoded image data (for update_course_thumbnail, update_course_cover, replace_image, add_image_to_lesson)" },
+            filename: { type: "string", description: "Filename of the image (for update_course_thumbnail, update_course_cover, replace_image, add_image_to_lesson)" },
+            lesson_title: { type: "string", description: "Target lesson title to update or delete (for update_lesson, delete_lesson, replace_image, add_image_to_lesson, remove_image_from_lesson)" },
+            new_title: { type: "string", description: "New title (for update_lesson, update_calendar_event)" },
+            description: { type: "string", description: "Description to update (for update_lesson, add_lesson, create_calendar_event, update_calendar_event, update_course)" },
+            body: { type: "string", description: "Markdown body content to replace the entire lesson content (for update_lesson, add_lesson). This will delete existing blocks." },
+            append_body: { type: "string", description: "Markdown body content to append to the existing lesson content (for update_lesson). Use this instead of body to just add extra words/content." },
+            content_blocks: { type: "array", description: "Array of content blocks to replace the lesson content (for update_lesson, add_lesson). This will delete existing blocks." },
+            calendar_name: { type: "string", description: "Name of the calendar (for create_calendar_event)" },
+            title: { type: "string", description: "Title of the calendar event, lesson, or module (for create_calendar_event, add_lesson, add_module)" },
+            start_time: { type: "string", description: "Start time in ISO 8601 (for create_calendar_event, update_calendar_event)" },
+            end_time: { type: "string", description: "End time in ISO 8601 (for create_calendar_event, update_calendar_event)" },
+            color: { type: "string", description: "Color of the calendar event (for create_calendar_event, update_calendar_event)" },
+            link_url: { type: "string", description: "URL for the calendar event (for create_calendar_event, update_calendar_event)" },
+            link_title: { type: "string", description: "Title for the calendar event link (for create_calendar_event, update_calendar_event)" },
+            name: { type: "string", description: "Name for community, course, or evaluation criterion (for manage_community, update_course, add_evaluation_criterion)" },
+            remove: { type: "boolean", description: "Whether to remove the community (for manage_community)" },
+            assignment: { type: "object", description: "Assignment data (for update_lesson, add_lesson). Use { discussion: true } to enable community discussion for the lesson. Can also include role, milestone, etc." },
+            module_name: { type: "string", description: "Target module name (for add_lesson, update_module, delete_module)" },
+            level_name: { type: "string", description: "Target level name (for add_module, update_level, delete_level)" },
+            level_number: { type: "number", description: "Target level number (for add_module, update_level, delete_level)" },
+            event_title: { type: "string", description: "Title of the calendar event to update or delete (for update_calendar_event, delete_calendar_event)" },
+            visibility: { type: "string", enum: ["live", "draft", "archived"], description: "Visibility (for update_lesson, add_lesson)" }
+          }
         },
       },
       required: ["course_name", "action", "params"],
     },
   },
+  {
+    name: "execute_rails_script",
+    description: "Execute arbitrary Ruby/ActiveRecord code directly on the Pupilfirst Rails backend. Use this for dynamic, unconstrained 'free will' course management operations that don't fit into the standard CRUD actions.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        course_name: {
+          type: "string",
+          description: "Name of the course being operated on (for logging/context)."
+        },
+        ruby_script: {
+          type: "string",
+          description: "Raw Ruby script to execute. The script will be automatically wrapped in a JSON response wrapper and transaction for safety. The script MUST return a hash at the end of its execution block (e.g. { success: true, message: 'Done' }) which will be serialized to JSON."
+        }
+      },
+      required: ["ruby_script"]
+    }
+  }
 ];
 
 // Server instance
@@ -1262,6 +1306,29 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
                 text: JSON.stringify({ error: `Failed to execute course manager: ${error.message}` }, null, 2),
               },
             ],
+            isError: true
+          };
+        }
+      }
+
+      case "execute_rails_script": {
+        try {
+          const payload = args as unknown as { course_name?: string, ruby_script: string };
+          const result = await executeRailsScript(payload);
+          
+          if (result.success) {
+            return {
+              content: [{ type: "text", text: JSON.stringify(result, null, 2) }]
+            };
+          } else {
+            return {
+              content: [{ type: "text", text: JSON.stringify({ success: false, error: result.error || "Unknown error executing script" }, null, 2) }],
+              isError: true
+            };
+          }
+        } catch (error: any) {
+          return {
+            content: [{ type: "text", text: JSON.stringify({ error: `Failed to execute rails script: ${error.message}` }, null, 2) }],
             isError: true
           };
         }

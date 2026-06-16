@@ -1,7 +1,10 @@
-development:
+development: &default
   adapter: postgresql
   host: db
   username: pupilfirst
   password: pupilfirst
   database: pupilfirst_evaluation
   reconnect: true
+
+production:
+  <<: *default

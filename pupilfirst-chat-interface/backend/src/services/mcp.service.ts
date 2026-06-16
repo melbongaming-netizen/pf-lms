@@ -315,9 +315,11 @@ export async function manageCourseViaMcp(payload: {
     await client.connect(transport);
     logger.info('Connected to MCP server for management action');
 
+    const toolName = payload.action === 'execute_rails_script' ? 'execute_rails_script' : 'manage_course_content';
+
     const result = await client.callTool({
-      name: 'manage_course_content',
-      arguments: payload,
+      name: toolName,
+      arguments: payload.action === 'execute_rails_script' ? { course_name: payload.course_name, ruby_script: payload.params.ruby_script } : payload,
     });
 
     await client.close();
@@ -333,7 +335,11 @@ export async function manageCourseViaMcp(payload: {
           logger.info(`Management action "${payload.action}" completed successfully`);
           return parsed;
         } catch (e: any) {
-          if (e.message.includes('failed')) throw e;
+          // If JSON parsing fails, we assume it's just raw text output and wrap it,
+          // BUT if we explicitly threw an error above (meaning success === false), we MUST rethrow it.
+          if (e.message !== 'Unexpected token' && !e.message.includes('JSON')) {
+            throw e;
+          }
           return { success: true, message: textContent.text };
         }
       }

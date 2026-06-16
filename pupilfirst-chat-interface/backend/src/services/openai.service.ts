@@ -104,17 +104,23 @@ export async function generateCourseStructure(
     
     userMessage += `\n\nVALIDATION RULES (CHECKED BY RUBY - MUST FOLLOW EXACTLY):
 
-⚠️ CRITICAL STRUCTURE REQUIREMENTS (WILL BE REJECTED IF WRONG):
+CRITICAL STRUCTURE REQUIREMENTS (WILL BE REJECTED IF WRONG):
 - Generate EXACTLY 3 levels (not 1, not 2, not 4 - EXACTLY 3)
-- Each level MUST have EXACTLY 2 modules
-- Each module MUST have EXACTLY 2 lessons
-- Total: 3 levels × 2 modules × 2 lessons = 12 lessons
+- Each level MUST have EXACTLY 2 modules (target groups)
+- Each module MUST have EXACTLY 2 lessons (targets)
+- Total: 3 levels x 2 modules x 2 lessons = 12 lessons
 
-⚠️ CRITICAL FIELD REQUIREMENTS (MUST INCLUDE ALL):
+MODULE LAYOUT RULE (MANDATORY FOR EVERY LEVEL):
+- MODULE 1 (Learning module): Two content-only lessons. NO assignment. Students just read and mark as read.
+- MODULE 2 (Assessment module):
+  - Lesson 1: QUIZ ONLY - assignment with quiz, NO evaluation_criteria_names, NO checklist
+  - Lesson 2: GRADED ASSIGNMENT ONLY - assignment with evaluation_criteria_names + checklist, NO quiz
+
+CRITICAL FIELD REQUIREMENTS:
 - Every lesson MUST have "title" field (non-empty string)
 - Every assignment MUST have "role" field ("student" or "team")
 - Every quiz MUST have "title" field (non-empty string)
-- Every module MUST have 1000+ words total across both lessons
+- Every module MUST have 500+ words total across both lessons
 
 JSON STRUCTURE EXAMPLE (FOLLOW THIS EXACTLY):
 {
@@ -123,70 +129,41 @@ JSON STRUCTURE EXAMPLE (FOLLOW THIS EXACTLY):
   "about": "Detailed about text",
   "thumbnail_prompt": "Course thumbnail image prompt",
   "highlights": [
-    {"icon": "academic-cap", "title": "Highlight 1", "description": "Description 1"},
-    {"icon": "badge-check", "title": "Highlight 2", "description": "Description 2"},
-    {"icon": "chart-bar", "title": "Highlight 3", "description": "Description 3"}
+    {"icon": "academic-cap", "title": "Highlight 1", "description": "Desc 1"},
+    {"icon": "badge-check", "title": "Highlight 2", "description": "Desc 2"},
+    {"icon": "chart-bar", "title": "Highlight 3", "description": "Desc 3"}
   ],
   "evaluation_criteria": [
-    {
-      "name": "Quality",
-      "max_grade": 2,
-      "grade_labels": [
-        {"grade": 1, "label": "Needs Improvement"},
-        {"grade": 2, "label": "Meets Expectations"}
-      ]
-    }
+    {"name": "Quality", "max_grade": 2, "grade_labels": [{"grade": 1, "label": "Needs Improvement"}, {"grade": 2, "label": "Meets Expectations"}]}
   ],
-  "create_community": true,
-  "community_name": "Course Community",
+  "create_community": true, "community_name": "Course Community",
   "cohort": {"name": "Cohort 2026", "description": "Main cohort"},
-  "enroll_admin_as_coach": true,
-  "enable_leaderboard": false,
-  "featured": true,
-  "public_signup": false,
-  "public_preview": false,
-  "progression_behavior": "limited",
-  "progression_limit": 0,
+  "enroll_admin_as_coach": true, "enable_leaderboard": false,
+  "featured": true, "public_signup": false, "public_preview": false,
+  "progression_behavior": "limited", "progression_limit": 0,
   "levels": [
     {
-      "number": 1,
-      "name": "Level 1",
+      "number": 1, "name": "Level 1: Fundamentals",
       "modules": [
         {
-          "name": "Module 1",
-          "description": "Module description",
+          "name": "Core Concepts", "description": "Learning module",
+          "lessons": [
+            {"title": "Introduction", "content_blocks": [{"block_type": "markdown", "content": "500+ words..."}, {"block_type": "image", "image_prompt": "prompt", "caption": "Caption", "filename": "l1.png"}]},
+            {"title": "Deep Dive", "content_blocks": [{"block_type": "markdown", "content": "500+ words..."}, {"block_type": "image", "image_prompt": "prompt", "caption": "Caption", "filename": "l2.png"}]}
+          ]
+        },
+        {
+          "name": "Assessment", "description": "Quiz and assignment",
           "lessons": [
             {
-              "title": "Lesson 1 Title",
-              "content_blocks": [
-                {"block_type": "markdown", "content": "500+ words of markdown content here..."},
-                {"block_type": "image", "image_prompt": "Image prompt", "caption": "Image caption", "filename": "image1.png"}
-              ]
+              "title": "Knowledge Check",
+              "content_blocks": [{"block_type": "markdown", "content": "Quiz intro..."}, {"block_type": "image", "image_prompt": "quiz", "caption": "Quiz", "filename": "q1.png"}],
+              "assignment": {"role": "student", "milestone": true, "milestone_number": 1, "quiz": {"title": "Level 1 Quiz", "questions": [{"question": "Q1?", "answer_options": [{"value": "A"}, {"value": "B"}, {"value": "C"}, {"value": "D"}], "correct_answer_index": 0}, {"question": "Q2?", "answer_options": [{"value": "A"}, {"value": "B"}, {"value": "C"}, {"value": "D"}], "correct_answer_index": 1}, {"question": "Q3?", "answer_options": [{"value": "A"}, {"value": "B"}, {"value": "C"}, {"value": "D"}], "correct_answer_index": 2}]}}
             },
             {
-              "title": "Lesson 2 Title",
-              "content_blocks": [
-                {"block_type": "markdown", "content": "500+ words of markdown content here..."},
-                {"block_type": "image", "image_prompt": "Image prompt", "caption": "Image caption", "filename": "image2.png"}
-              ],
-              "assignment": {
-                "role": "student",
-                "milestone": true,
-                "milestone_number": 1,
-                "quiz": {
-                  "title": "Quiz Title",
-                  "questions": [
-                    {
-                      "question": "Question text?",
-                      "answer_options": [
-                        {"value": "Answer 1"},
-                        {"value": "Answer 2"}
-                      ],
-                      "correct_answer_index": 0
-                    }
-                  ]
-                }
-              }
+              "title": "Practical Assignment",
+              "content_blocks": [{"block_type": "markdown", "content": "Assignment instructions..."}, {"block_type": "image", "image_prompt": "assignment", "caption": "Assignment", "filename": "a1.png"}],
+              "assignment": {"role": "student", "milestone": true, "milestone_number": 2, "discussion": true, "completion_instructions": "Submit your work", "evaluation_criteria_names": ["Quality"], "checklist": [{"kind": "longText", "title": "Explain what you learned.", "optional": false}, {"kind": "link", "title": "Share a resource (optional).", "optional": true}]}
             }
           ]
         }
@@ -196,14 +173,12 @@ JSON STRUCTURE EXAMPLE (FOLLOW THIS EXACTLY):
 }
 
 CRITICAL REMINDERS:
-- EVERY lesson needs "title" field
-- EVERY assignment needs "role" field
-- EVERY quiz needs "title" field
-- Generate EXACTLY 3 levels
-- Each level has EXACTLY 2 modules
-- Each module has EXACTLY 2 lessons
-- Lesson 1: No assignment (mark as read)
-- Lesson 2: Assignment with quiz and milestone
+- Generate EXACTLY 3 levels, each with EXACTLY 2 modules, each with EXACTLY 2 lessons
+- Module 1: Two content-only lessons (NO assignment - mark as read)
+- Module 2, Lesson 1: QUIZ assignment (NO evaluation_criteria_names, NO checklist)
+- Module 2, Lesson 2: GRADED assignment (WITH evaluation_criteria_names + checklist, NO quiz)
+- Quiz must have 3+ questions, each with 4 answer_options and correct_answer_index
+- Quiz and evaluation_criteria are MUTUALLY EXCLUSIVE - NEVER on the same lesson
 
 Respond with VALID JSON only. No text before/after.`;
 
@@ -330,15 +305,50 @@ export async function generateCourseWithValidation(
         structureErrors.push(`Course must have EXACTLY 3 levels (found ${courseData.levels?.length || 0}). Generate 3 levels with unique numbers 1, 2, 3.`);
       }
       
-      // Check each level has 2 modules
+      // Check each level has 2 modules with correct quiz/assignment layout
       if (courseData.levels) {
         courseData.levels.forEach((level, index) => {
           if (!level.modules || level.modules.length !== 2) {
             structureErrors.push(`Level ${index + 1} must have EXACTLY 2 modules (found ${level.modules?.length || 0})`);
           }
           
-          // Check each module has 2 lessons
           if (level.modules) {
+            // Module 1 (index 0): Should have NO assignments (content only)
+            const mod1 = level.modules[0];
+            if (mod1?.lessons) {
+              mod1.lessons.forEach((lesson: any, lIdx: number) => {
+                if (lesson.assignment) {
+                  structureErrors.push(`Level ${index + 1}, Module 1, Lesson ${lIdx + 1} should NOT have an assignment (Module 1 is content-only, mark as read).`);
+                }
+              });
+            }
+
+            // Module 2 (index 1): Lesson 1 = quiz, Lesson 2 = graded assignment
+            const mod2 = level.modules[1];
+            if (mod2?.lessons) {
+              if (mod2.lessons.length !== 2) {
+                structureErrors.push(`Level ${index + 1}, Module 2 must have EXACTLY 2 lessons (found ${mod2.lessons.length})`);
+              } else {
+                // Lesson 1 of Module 2 must have a quiz
+                const quizLesson = mod2.lessons[0];
+                if (!quizLesson.assignment?.quiz?.title || !quizLesson.assignment?.quiz?.questions?.length) {
+                  structureErrors.push(`Level ${index + 1}, Module 2, Lesson 1 MUST have a quiz assignment with title and 3+ questions.`);
+                }
+                if (quizLesson.assignment?.evaluation_criteria_names?.length > 0) {
+                  structureErrors.push(`Level ${index + 1}, Module 2, Lesson 1 (quiz) must NOT have evaluation_criteria_names. Quiz and eval criteria are mutually exclusive.`);
+                }
+
+                // Lesson 2 of Module 2 must have a graded assignment (no quiz)
+                const assignLesson = mod2.lessons[1];
+                if (!assignLesson.assignment) {
+                  structureErrors.push(`Level ${index + 1}, Module 2, Lesson 2 MUST have a graded assignment with evaluation_criteria_names and checklist.`);
+                } else if (assignLesson.assignment.quiz) {
+                  structureErrors.push(`Level ${index + 1}, Module 2, Lesson 2 (graded assignment) must NOT have a quiz. Quiz and eval criteria are mutually exclusive.`);
+                }
+              }
+            }
+
+            // Check each module has 2 lessons
             level.modules.forEach((module: any, modIndex: number) => {
               if (!module.lessons || module.lessons.length !== 2) {
                 structureErrors.push(`Level ${index + 1}, Module ${modIndex + 1} must have EXACTLY 2 lessons (found ${module.lessons?.length || 0})`);
